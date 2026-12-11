@@ -34,7 +34,7 @@ reqwest = { workspace = true }
 http = "1"
 tempfile = "3"
 sysinfo = { version = "0.32", default-features = false, features = ["system"] }
-sha2 = "0.10"
+sha2 = "0.11"
 rand = "0.8"
 dashmap = "6"
 async-trait = "0.1"
