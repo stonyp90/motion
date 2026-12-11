@@ -29,17 +29,17 @@ tower = "0.5"
 tower-http = { version = "0.6", features = ["cors", "trace", "limit"] }
 futures-util = "0.3"
 async-stream = "0.3"
-jsonwebtoken = "11"
+jsonwebtoken = { version = "11", features = ["aws_lc_rs"] }
 reqwest = { workspace = true }
 http = "1"
 tempfile = "3"
-sysinfo = { version = "0.32", default-features = false, features = ["system"] }
-sha2 = "0.10"
+sysinfo = { version = "0.39", default-features = false, features = ["system"] }
+sha2 = "0.11"
 rand = "0.8"
 dashmap = "6"
 async-trait = "0.1"
 # ACS email signing — HMAC-SHA256, base64-encoded.
-hmac = "0.12"
+hmac = "0.13"
 base64 = "0.22"
 # RFC 7231 date format for the x-ms-date header.
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
