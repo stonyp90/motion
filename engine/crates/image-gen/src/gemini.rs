@@ -37,7 +37,7 @@
 
 use crate::{GeneratedImage, ImageGen, ImageGenError, ImageRequest};
 use async_trait::async_trait;
-use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
+use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
 use serde::{Deserialize, Serialize};
 use std::time::Duration;
 
@@ -155,8 +155,16 @@ struct GeminiRespContent {
 #[derive(Deserialize)]
 #[serde(untagged)]
 enum GeminiRespPart {
-    Text { text: String },
-    Image { #[serde(rename = "inlineData")] inline_data: GeminiInlineData },
+    // `text` is only needed so untagged deserialization can tell text parts
+    // from image parts; its value is intentionally unused.
+    Text {
+        #[allow(dead_code)]
+        text: String,
+    },
+    Image {
+        #[serde(rename = "inlineData")]
+        inline_data: GeminiInlineData,
+    },
 }
 
 #[derive(Deserialize)]
@@ -183,7 +191,10 @@ impl ImageGen for GeminiBackend {
             generation_config: GeminiGenConfig {
                 response_modalities: vec!["TEXT", "IMAGE"],
                 response_format: GeminiResponseFormat {
-                    image: GeminiImageFormat { aspect_ratio: aspect, resolution },
+                    image: GeminiImageFormat {
+                        aspect_ratio: aspect,
+                        resolution,
+                    },
                 },
             },
         };
