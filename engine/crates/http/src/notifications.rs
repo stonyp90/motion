@@ -254,7 +254,7 @@ pub struct AzureCommsEmailService {
 impl EmailService for AzureCommsEmailService {
     async fn send(&self, to: &str, subject: &str, body: &str) -> Result<(), EmailError> {
         use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
-        use hmac::{Hmac, Mac};
+        use hmac::{Hmac, KeyInit, Mac};
         use sha2::{Digest, Sha256};
 
         if self.endpoint.is_empty() || self.access_key.is_empty() {
@@ -293,7 +293,7 @@ impl EmailService for AzureCommsEmailService {
         let key_bytes = B64
             .decode(&self.access_key)
             .map_err(|e| EmailError::Transport(format!("invalid base64 key: {e}")))?;
-        let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(&key_bytes)
+        let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(&key_bytes)
             .map_err(|e| EmailError::Transport(format!("hmac key: {e}")))?;
         mac.update(string_to_sign.as_bytes());
         let signature = B64.encode(mac.finalize().into_bytes());
