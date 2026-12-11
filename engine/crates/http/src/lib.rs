@@ -845,7 +845,7 @@ async fn metrics_handler() -> Json<MetricsSnapshot> {
 
     let mutex = SYS.get_or_init(|| {
         std::sync::Mutex::new(System::new_with_specifics(
-            RefreshKind::new()
+            RefreshKind::nothing()
                 .with_cpu(sysinfo::CpuRefreshKind::everything())
                 .with_memory(sysinfo::MemoryRefreshKind::everything())
                 .with_processes(ProcessRefreshKind::everything()),
