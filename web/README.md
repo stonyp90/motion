@@ -1,7 +1,7 @@
 # motion-forge website
 
 Marketing site for the motion-forge engine. Same look-and-feel as Tablix
-and Diamantex — Next.js 15 + Tailwind + CSS-variable design tokens — so
+and Diamantex — Next.js 16 + Tailwind + CSS-variable design tokens — so
 adding a `/login` panel and wiring it into the same auth stack later is
 a single-day job.
 

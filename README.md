@@ -54,7 +54,7 @@ cargo run --release --bin motion-forge -- serve --bind 127.0.0.1:7755
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
 │                                                                      │
-│   Browser  ──▶  Next.js 15 (App Router)  ──▶  Keycloak (OIDC)        │
+│   Browser  ──▶  Next.js 16 (App Router)  ──▶  Keycloak (OIDC)        │
 │                          │                                           │
 │                          │  POST /generate, /iterate, /transcribe    │
 │                          │  Bearer <JWT issued by Keycloak>          │

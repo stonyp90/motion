@@ -58,7 +58,7 @@ After the one-time link, you have two options:
 
 ```
 motion/web/
-├── package.json          Next 15 + React 19 + Tailwind + lottie-react
+├── package.json          Next 16 + React 19 + Tailwind + lottie-react
 ├── vercel.json           framework=nextjs, regions=[iad1], cache headers for /demos /lottie
 ├── .vercelignore         excludes node_modules + .next + the 37 MB chrono.mp4 demo
 ├── src/app/

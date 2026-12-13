@@ -11,7 +11,7 @@ The document is organised top-down: components, then per-request data flows, the
 motion-forge is a single product split across two deployment units:
 
 - **`engine/`** — the Rust workspace plus three Python sidecars (Whisper for streaming STT, the `lottie` package for MP4 rendering, scene-detection for the reference-video ingest path). The Rust workspace exposes an HTTP API and a CLI from the same set of crates.
-- **`web/`** — a Next.js 15 App Router application. Single-screen studio. Server components by default; client components only where stateful interactivity is required (the live preview, the cast picker, the prompt textarea with mic capture).
+- **`web/`** — a Next.js 16 App Router application. Single-screen studio. Server components by default; client components only where stateful interactivity is required (the live preview, the cast picker, the prompt textarea with mic capture).
 
 ### 1.1 Rust workspace
 
@@ -279,7 +279,7 @@ Redis is sized at Basic C0 for dev (`docker-compose`) and Basic C1 for prod. Evi
 | **`tokio`** + **`reqwest`** with `rustls-tls` | `rustls` keeps the image free of OpenSSL CVE noise. `reqwest` with the `json` feature is a tiny surface for the LLM clients. |
 | **`palette` + `kmeans_colors`** | Pure-Rust Oklab palette extraction in `style-extract` and `characters::recolour`. No native deps; runs on any cargo target. |
 | **`ffmpeg-sidecar`** | Cross-platform FFmpeg installer + runner. Avoids the FFI nightmare of `rsmpeg` while we wait for the project to stabilise. The `rsmpeg` adapter slot is reserved in `video-io` for the zero-copy path. |
-| **Next.js 15 (App Router)** | Server components let the studio screen ship a 30 KB JS bundle; only the live-preview panel hydrates. Streaming SSR for the project list. Next-auth integration is the cleanest path to Keycloak in 2026. |
+| **Next.js 16 (App Router)** | Server components let the studio screen ship a 30 KB JS bundle; only the live-preview panel hydrates. Streaming SSR for the project list. Next-auth integration is the cleanest path to Keycloak in 2026. |
 | **`next-auth`** | OIDC client with Keycloak provider built-in; encrypted cookie sessions; CSRF tokens out of the box. Alternatives considered: `@oslojs/oauth2` (lower-level, more glue code for the same outcome). |
 | **`react-resizable-panels`** | The studio is a three-pane resizable layout. This is the only React library that handles the layout without `iframe` hacks and survives SSR. |
 | **`lottie-react`** | The reference Lottie player from LottieFiles. Already the format owner; no fidelity gap with the engine. |

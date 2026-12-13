@@ -32,9 +32,8 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm run type-check
-      # `next build` runs ESLint internally (per next.config.js); a
-      # separate `next lint` invocation duplicates the work and was
-      # deprecated in Next 16.
+      # Next 16 removed `next lint`, and `next build` no longer runs ESLint.
+      - run: npm run lint
       - run: npm run build
       - name: Upload .next bundle
         uses: actions/upload-artifact@v4
@@ -320,28 +319,24 @@ jobs:
       - name: Measure `/` first-load JS
         id: measure
         run: |
-          # Next 15 app-router emits app-build-manifest.json mapping each
-          # route to its JS chunk paths. We sum the on-disk sizes for `/`.
-          MANIFEST=.next/app-build-manifest.json
-          if [[ ! -f "$MANIFEST" ]]; then
-            echo "::error::missing $MANIFEST — Next build layout changed?"
+          # Turbopack, the Next 16 default, emits no app-build-manifest.json.
+          # `/` is prerendered, so sum the scripts its HTML actually loads.
+          HTML=.next/server/app/index.html
+          if [[ ! -f "$HTML" ]]; then
+            echo "::error::missing $HTML — is / still prerendered?"
             exit 1
           fi
           TOTAL=$(node -e "
             const fs = require('fs');
             const path = require('path');
-            const m = JSON.parse(fs.readFileSync('$MANIFEST','utf8'));
-            // App router puts the root entry under 'pages' as '/page' or under
-            // a route group; we union all JS chunks tagged for the root path.
-            const buckets = m.pages || m.rootMainFiles || {};
-            const root = buckets['/page'] || buckets['/'] || [];
-            const main = (m.rootMainFiles || []);
-            const all = [...new Set([...root, ...main])];
-            let total = 0;
-            for (const rel of all) {
-              const p = path.join('.next', rel);
-              if (fs.existsSync(p)) total += fs.statSync(p).size;
+            const html = fs.readFileSync('$HTML', 'utf8');
+            const scripts = new Set();
+            for (const [tag, src] of html.matchAll(/<script[^>]*\ssrc=.\/_next\/([^?\x22]+\.js)[^>]*>/g)) {
+              if (!/nomodule/i.test(tag)) scripts.add(decodeURIComponent(src));
             }
+            if (!scripts.size) throw new Error('no scripts found in ' + '$HTML');
+            let total = 0;
+            for (const rel of scripts) total += fs.statSync(path.join('.next', rel)).size;
             console.log(total);
           ")
           echo "total_bytes=${TOTAL}" >> "$GITHUB_OUTPUT"

@@ -8,7 +8,7 @@ flowchart TB
 
     subgraph RG["Resource group: rg-motion-forge-prod (eastus)"]
         subgraph ACAEnv["Container Apps Environment<br/>(Workload Profiles)"]
-            Web["mf-web<br/>Consumption, min=1<br/>Next.js 15 studio"]
+            Web["mf-web<br/>Consumption, min=1<br/>Next.js 16 studio"]
             API["mf-api<br/>Consumption, min=1<br/>axum, always-warm"]
             KC["mf-keycloak<br/>Dedicated D4, min=1<br/>Keycloak 26"]
             RenderJob["mf-render-job<br/>Job, D4 CPU<br/>KEDA: Storage Queue trigger"]

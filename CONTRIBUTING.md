@@ -7,7 +7,7 @@ Thanks for opening a PR. This document is the operational contract: prerequisite
 | Tool | Version | Why |
 | --- | --- | --- |
 | Rust | 1.85 or newer (stable) | Workspace edition is 2024; let-chains and 2024 let-else patterns are in use |
-| Node.js | 20.x LTS or newer | Next.js 15 requires 18.18+ but we floor at 20 for `node --watch` parity in scripts |
+| Node.js | 20.x LTS or newer | Next.js 16 requires 20.9+ but we floor at 20 for `node --watch` parity in scripts |
 | npm | bundled with Node 20 | The `web/` workspace uses npm; do not `pnpm install` here |
 | Docker | 24 or newer | `docker compose` (V2) syntax; the V1 `docker-compose` binary will not work |
 | Python | 3.11 or 3.12 | Whisper + lottie sidecars; matched by `engine/scripts/setup-python.sh` |

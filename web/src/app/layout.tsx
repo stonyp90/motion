@@ -150,6 +150,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      // globals.css sets scroll-behavior: smooth. Next 16 only suspends it
+      // during route changes when this attribute is present.
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${spaceGrotesk.variable}`}
       suppressHydrationWarning
     >
