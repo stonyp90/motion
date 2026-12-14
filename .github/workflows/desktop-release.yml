@@ -399,7 +399,7 @@ jobs:
           fi
 
       - name: Pull all updater fragments
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: updater-fragment-*
           path: .updater-fragments
