@@ -133,7 +133,12 @@ fn read_zip_bytes(archive: &mut zip::ZipArchive<Cursor<&[u8]>>, path: &str) -> R
 }
 
 fn find_first_lottie_json(archive: &mut zip::ZipArchive<Cursor<&[u8]>>) -> Result<String> {
-    let names: Vec<String> = archive.file_names().map(|s| s.to_string()).collect();
+    // zip 9 yields `Result` per name; entries whose name cannot be
+    // decoded are skipped (they could not be opened by name either).
+    let names: Vec<String> = archive
+        .file_names()
+        .filter_map(|s| s.ok().map(|s| s.into_owned()))
+        .collect();
     for name in &names {
         if (name.ends_with(".json")
             && name != "Definition.json"
