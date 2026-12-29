@@ -168,7 +168,7 @@ fn detect_zip_kind(bytes: &[u8]) -> Option<SourceFormat> {
     // dotLottie ships `manifest.json` + `animations/*.json`.
     let mut has_animations_dir = false;
     let mut has_definition_json = false;
-    for name in archive.file_names() {
+    for name in archive.file_names().filter_map(Result::ok) {
         if name == "manifest.json" {
             // ambiguous on its own — MoGRT also has a manifest.json
             continue;
